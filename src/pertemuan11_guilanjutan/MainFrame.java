@@ -10,6 +10,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import Models.Book;
+import java.awt.HeadlessException;
 
 /**
  *
@@ -18,6 +19,14 @@ import Models.Book;
 public class MainFrame extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainFrame.class.getName());
+    
+    private CardLayout cardLayout;
+    private JPanel mainPanel;
+    
+
+    public MainFrame(CardLayout cardLayout) throws HeadlessException {
+        this.cardLayout = cardLayout;
+    }
     
     private ArrayList<Book> books = new ArrayList<>();
     private boolean isAdmin = false;
@@ -28,13 +37,22 @@ public class MainFrame extends javax.swing.JFrame {
         setSize(700, 450);
         setLocationRelativeTo(null);
 
-        // Tambahkan halaman
+        cardLayout = new CardLayout();
+        mainPanel = new JPanel(cardLayout);
+        
+        mainPanel.add(new HomePage(this), "Home");
+        mainPanel.add(new LoginPage(this), "Login");
+        mainPanel.add(new BookPage(this), "Book");
+      
+        add(mainPanel);
+        showPage("Book");
 
         setVisible(true);
     }
 
     public void showPage(String name) {
-        // 
+       cardLayout.show(mainPanel, name);
+      
     }
 
     public ArrayList<Book> getBooks() {

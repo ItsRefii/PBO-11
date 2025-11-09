@@ -36,10 +36,10 @@ public class HomePage extends javax.swing.JPanel {
         add(btnLogout);
 
         btnBooks.addActionListener(e -> {
-            // book list logic
+            frame.showPage("Book");
         });
         btnLogout.addActionListener(e -> {
-            // back btn
+            frame.showPage("Login");
         });
     }
     @SuppressWarnings("unchecked")

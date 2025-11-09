@@ -66,16 +66,70 @@ public class BookPage extends javax.swing.JPanel {
         });
 
         btnAdd.addActionListener(e -> {
+            JTextField judul = new JTextField();
+            JTextField penulis = new JTextField();
+            JTextField tahun = new JTextField();
             
+            Object[] input = {
+            "Judul", judul,
+            "penulis", penulis,
+            "Tahun", tahun
+        };
+            
+            int result = JOptionPane.showConfirmDialog(this, input, "Tambah Buku", 
+                    JOptionPane.OK_CANCEL_OPTION);
+            
+           if(result == JOptionPane.OK_OPTION) {
+            Book newBook = new Book(judul.getText(), penulis.getText(), Integer.parseInt(tahun.getText()), false);
+            frame.getBooks().add(newBook);
+            refreshTable(frame.getBooks());
+        }
         });
 
         btnEdit.addActionListener(e -> {
+            int row = table.getSelectedRow();
+            if (row >= 0) {
+                Book book = frame.getBooks().get(row);
+                 JTextField judul = new JTextField(book.getJudul());
+                 JTextField penulis = new JTextField(book.getPenulis());
+                 JTextField tahun = new JTextField(Integer.toString(book.getTahun()));
             
-        });
+            Object[] input = {
+            "Judul", judul,
+            "penulis", penulis,
+            "Tahun", tahun
+        };
+            
+            int result = JOptionPane.showConfirmDialog(this, input, "Tambah Buku", 
+                    JOptionPane.OK_CANCEL_OPTION);
+            
+           if(result == JOptionPane.OK_OPTION) {
+               book.setJudul(judul.getText());
+               book.setPenulis(penulis.getText());
+               book.setTahun(Integer.parseInt(tahun.getText()));
+            refreshTable(frame.getBooks());
+        }
+            } else {
+                JOptionPane.showMessageDialog(this, "Pilih Data Terlebih Dahulu");
+                
+            }        });
 
-        btnDelete.addActionListener(e -> {
-            
-        });
+       btnDelete.addActionListener(e -> {
+    int row = table.getSelectedRow();
+    if (row >= 0) {
+        // Hapus data dari list
+        frame.getBooks().remove(row);
+
+        // Hapus data dari tampilan tabel
+        DefaultTableModel model = (DefaultTableModel) table.getModel();
+        model.removeRow(row);
+
+        JOptionPane.showMessageDialog(this, "Data buku berhasil dihapus!");
+    } else {
+        JOptionPane.showMessageDialog(this, "Pilih dulu mana yang mau dihapus");
+    }
+});
+
 
         refreshTable(frame.getBooks());
 
@@ -108,6 +162,14 @@ public class BookPage extends javax.swing.JPanel {
             .addGap(0, 300, Short.MAX_VALUE)
         );
     }// </editor-fold>//GEN-END:initComponents
+
+    private void remove(ArrayList<Book> books) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    private void removeAll(ArrayList<Book> books) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

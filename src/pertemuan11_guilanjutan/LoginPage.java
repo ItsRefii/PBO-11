@@ -8,6 +8,7 @@ import java.awt.Color;
 import java.awt.Font;
 import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
@@ -52,7 +53,25 @@ public class LoginPage extends javax.swing.JPanel {
         add(lblMsg);
 
         btnLogin.addActionListener(e -> {
-            // Login btn logic
+            String username = txtUser.getText();
+            String password = txtPass.getText();
+            
+            System.out.println(username);
+            System.out.println(password);
+            
+            if(username.equals("admin") && password.equals("admin123")){
+                frame.setAdmin(true);
+                frame.showPage("Home");
+                
+            } else if (username.equals("user") && password.equals("user123")){
+                frame.setAdmin(false);
+                frame.showPage("Home");
+                
+            } else {
+                JOptionPane.showMessageDialog(this, "Username atau Password Salah");
+                lblMsg.setText("Username atau Password Salah");
+                       
+            }
         });
     }
     @SuppressWarnings("unchecked")
